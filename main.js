@@ -253,6 +253,7 @@
   if (hasChat) {
     window.$crisp = []; window.CRISP_WEBSITE_ID = S.crispWebsiteId;
     window.$crisp.push(["safe", true]);
+    window.$crisp.push(["config", "position:reverse", [true]]); // Chat-Blase links unten
     const sc = document.createElement("script"); sc.src = "https://client.crisp.chat/l.js"; sc.async = true;
     document.head.appendChild(sc);
   } else {
@@ -261,6 +262,7 @@
   }
   $("#sendChat").addEventListener("click", () => {
     if (needDesc()) return;
+    window.$crisp.push(["do", "chat:show"]);
     const name = $("#cfgName").value.trim();
     if (name) window.$crisp.push(["set", "user:nickname", [name]]);
     window.$crisp.push(["set", "session:data", [[["auftrag", L(product().name)], ["preis", money(product().price)]]]]);
@@ -311,7 +313,15 @@
 
   /* ---------------- Bestell-Leiste ---------------- */
   const buybar = $("#buybar");
-  new IntersectionObserver(([en]) => buybar.classList.toggle("show", en.isIntersecting), { rootMargin: "-30% 0px -10% 0px" })
+  new IntersectionObserver(([en]) => {
+    buybar.classList.toggle("show", en.isIntersecting);
+    // Solange die Preisleiste unten sichtbar ist, die geschlossene Chat-Blase ausblenden
+    // (dort gibt es ja den Knopf „Im Chat senden“), damit sich nichts überdeckt.
+    if (hasChat && window.$crisp && window.$crisp.is) {
+      if (en.isIntersecting && !window.$crisp.is("chat:opened")) window.$crisp.push(["do", "chat:hide"]);
+      else if (!en.isIntersecting) window.$crisp.push(["do", "chat:show"]);
+    }
+  }, { rootMargin: "-30% 0px -10% 0px" })
     .observe($("#anfrage"));
 
   /* ---------------- Goldene Spirale ---------------- */
