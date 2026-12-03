@@ -266,14 +266,35 @@ legend small { font-size: var(--fs--1); color: var(--muted); font-weight: 400; }
 main, .buybar__inner { transition: opacity .22s var(--ease), filter .22s var(--ease); }
 .lang-swap main, .lang-swap .buybar__inner { opacity: .15; filter: blur(6px); }
 
-/* ---------- Galerie: Masonry, Bilder im Originalformat ---------- */
-.gallery { columns: 3; column-gap: var(--s-3); }
-.gallery figure { position: relative; break-inside: avoid; margin-bottom: var(--s-3); overflow: hidden; border-radius: var(--radius); background: var(--card); cursor: zoom-in; transform: translateZ(0); }
-.gallery img { width: 100%; height: auto; transition: transform 1.4s var(--ease-out); }
+/* ---------- Galerie: Masonry + endloser Verlauf ---------- */
+.gallery-wrap { position: relative; overflow: hidden; }
+.gallery { display: grid; gap: var(--s-3); }
+.gallery__cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-3); align-items: start; }
+.gallery__col { display: grid; gap: var(--s-3); }
+.gallery figure { position: relative; overflow: hidden; border-radius: var(--radius); background: var(--card); cursor: zoom-in; transform: translateZ(0); }
+.gallery img { width: 100%; height: auto; display: block; transition: transform 1.4s var(--ease-out); }
 .gallery figure:hover img { transform: scale(1.05); }
 .gallery figcaption { position: absolute; left: var(--s-3); bottom: var(--s-3); font-size: var(--fs--1); font-weight: 500; padding: .3em .9em; border-radius: 999px; background: rgba(0,0,0,.45); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); opacity: 0; transform: translateY(8px); transition: .5s var(--ease-out); }
 .gallery figure:hover figcaption { opacity: 1; transform: none; }
-@media (max-width: 860px) { .gallery { columns: 2; column-gap: var(--s-2); } .gallery figure { margin-bottom: var(--s-2); border-radius: var(--radius-sm); } }
+
+/* Verlauf am Ende: Weichzeichner nimmt stufenweise zu, dazu Abdunklung in die Hintergrundfarbe */
+.gallery-fade { position: absolute; left: 0; right: 0; bottom: 0; height: 61.8vh; max-height: 720px; pointer-events: none; }
+.gallery-fade i { position: absolute; inset: 0; }
+.gallery-fade i:nth-child(1) { backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); -webkit-mask-image: linear-gradient(transparent 0%, #000 30%); mask-image: linear-gradient(transparent 0%, #000 30%); }
+.gallery-fade i:nth-child(2) { backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); -webkit-mask-image: linear-gradient(transparent 20%, #000 50%); mask-image: linear-gradient(transparent 20%, #000 50%); }
+.gallery-fade i:nth-child(3) { backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); -webkit-mask-image: linear-gradient(transparent 40%, #000 70%); mask-image: linear-gradient(transparent 40%, #000 70%); }
+.gallery-fade i:nth-child(4) { background: linear-gradient(180deg, rgba(12,9,7,0) 0%, rgba(12,9,7,.55) 38.2%, rgba(12,9,7,.9) 61.8%, var(--bg) 88%); }
+.gallery-more { position: absolute; left: 0; right: 0; bottom: var(--s-6); display: flex; justify-content: center; }
+.btn--glass { background: rgba(255,236,214,.12); color: var(--text); border: 1px solid rgba(255,225,190,.22); backdrop-filter: blur(20px) saturate(140%); -webkit-backdrop-filter: blur(20px) saturate(140%); padding: .85em 1.6em; font-size: var(--fs-0); }
+.btn--glass:hover { background: rgba(255,236,214,.2); }
+.btn--glass .arrow { display: inline-block; transition: transform .4s var(--ease-out); }
+.btn--glass:hover .arrow { transform: translateX(4px); }
+@media (max-width: 860px) {
+  .gallery, .gallery__cols, .gallery__col { gap: var(--s-2); }
+  .gallery__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gallery figure { border-radius: var(--radius-sm); }
+  .gallery-fade { height: 50vh; }
+}
 
 /* ---------- Preise: Glas-Karten auf Farbverläufen (wie deine Highlights) ---------- */
 .section--blobs { position: relative; overflow: hidden; isolation: isolate; }

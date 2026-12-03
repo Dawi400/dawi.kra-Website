@@ -89,13 +89,45 @@
 
   /* ---------------- Galerie ---------------- */
   const gallery = $("#gallery");
+  // Masonry: Bilder werden reihenweise auf die jeweils kürzeste Spalte verteilt,
+  // sehr breite Bilder bekommen eine eigene Zeile in voller Breite.
+  const colCount = () => (innerWidth <= 860 ? 2 : 3);
+  let galleryCols = 0;
   const renderGallery = () => {
-    gallery.innerHTML = S.gallery.map((g, i) =>
-      `<figure class="reveal${gallery.dataset.ready ? " in" : ""}" style="--d:${(i % 3) * 0.08}s" data-src="${esc(g.src)}">
-         <img src="${esc(g.src)}" alt="${esc(L(g.title))}" loading="lazy" decoding="async">
+    galleryCols = colCount();
+    const fig = (g, i, wide) =>
+      `<figure class="reveal${gallery.dataset.ready ? " in" : ""}${wide ? " wide" : ""}" style="--d:${(i % galleryCols) * 0.08}s" data-src="${esc(g.src)}">
+         <img src="${esc(g.src)}" alt="${esc(L(g.title))}" width="${g.w || ""}" height="${g.h || ""}" loading="lazy" decoding="async">
          <figcaption>${esc(L(g.title))}</figcaption>
-       </figure>`).join("");
+       </figure>`;
+    let html = "", block = [];
+    const flush = () => {
+      if (!block.length) return;
+      const cols = Array.from({ length: galleryCols }, () => ({ h: 0, items: [] }));
+      block.forEach((g, i) => {
+        const c = cols.reduce((a, b) => (b.h < a.h - 0.01 ? b : a));
+        c.items.push(fig(g, i)); c.h += (g.h || 5) / (g.w || 4);
+      });
+      html += `<div class="gallery__cols">${cols.map((c) => `<div class="gallery__col">${c.items.join("")}</div>`).join("")}</div>`;
+      block = [];
+    };
+    S.gallery.forEach((g) => {
+      if (g.w && g.h && g.w / g.h > 1.6) { flush(); html += fig(g, 0, true); }
+      else block.push(g);
+    });
+    flush();
+    gallery.innerHTML = html;
+    fitGallery();
   };
+  // Galerie unten anschneiden, damit die letzte Reihe im Verlauf verschwindet (wirkt endlos)
+  const fitGallery = () => {
+    const cut = Math.min(innerHeight * 0.32, 300);
+    gallery.parentElement.style.maxHeight = Math.max(600, gallery.scrollHeight - cut) + "px";
+  };
+  addEventListener("resize", () => fitGallery());
+  addEventListener("resize", () => {
+    if (colCount() !== galleryCols) { renderGallery(); $$(".reveal:not(.in)", gallery).forEach((el) => io.observe(el)); }
+  });
   const lb = $("#lightbox");
   gallery.addEventListener("click", (e) => {
     const f = e.target.closest("figure"); if (!f) return;
