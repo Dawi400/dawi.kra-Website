@@ -1,0 +1,4 @@
+# Reine statische Seite: kein Build nötig, alles liegt im Hauptordner.
+[build]
+  publish = "."
+  command = ""
