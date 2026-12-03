@@ -7,7 +7,7 @@ window.SITE = {
   instagram: "dawi.kra",
 
   // true = grüner Punkt „Commissions offen“, false = „Warteliste“
-  commissionsOpen: false,
+  commissionsOpen: true,
   slotsText: { de: "", en: "" },   // z. B. { de: "3 Plätze frei", en: "3 slots left" }
 
   currency: "€",
