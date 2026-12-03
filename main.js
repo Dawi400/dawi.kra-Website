@@ -36,7 +36,7 @@
       descLabel: "Beschreibung",
       descPh: "Wer oder was soll zu sehen sein? Pose, Stimmung, Farben, Referenzen (Links) …",
       nameLabel: "Dein Name oder Instagram",
-      price: "Preis", varies: "kann je nach Aufwand leicht variieren",
+      yourChoice: "Deine Auswahl",
       sendChat: "Im Chat senden", sendIgSecondary: "Per Instagram", sendIgPrimary: "Per Instagram senden",
       needDesc: "Beschreib kurz deine Idee – dann kann’s losgehen ✍️",
       copied: "Anfrage kopiert ✓ – füge sie im Instagram-Chat ein.",
@@ -65,7 +65,7 @@
       descLabel: "Description",
       descPh: "Who or what should be in it? Pose, mood, colours, references (links) …",
       nameLabel: "Your name or Instagram",
-      price: "Price", varies: "may vary slightly depending on effort",
+      yourChoice: "Your choice",
       sendChat: "Send in chat", sendIgSecondary: "Via Instagram", sendIgPrimary: "Send via Instagram",
       needDesc: "Briefly describe your idea – then you're good to go ✍️",
       copied: "Request copied ✓ – paste it into the Instagram chat.",
@@ -188,23 +188,7 @@
       `<button type="button" class="tile" data-id="${esc(p.id)}">
          <img class="tile__thumb" src="${esc(p.image)}" alt="" loading="lazy">
          <span class="tile__text"><span class="tile__name">${esc(L(p.name))}</span><span class="tile__hint">${esc(L(p.tagline))}</span></span>
-         <span class="tile__price">${money(p.price)}</span>
        </button>`).join("");
-  };
-
-  let shown = 0, anim;
-  const countTo = (target) => {
-    const el = $("#cfgTotal");
-    if (reduced || !shown) { el.textContent = money(target); shown = target; return; }
-    cancelAnimationFrame(anim);
-    const from = shown, t0 = performance.now(), dur = 600;
-    const step = (now) => {
-      const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 4);
-      shown = from + (target - from) * e;
-      el.textContent = money(shown);
-      if (p < 1) anim = requestAnimationFrame(step);
-    };
-    anim = requestAnimationFrame(step);
   };
 
   let lastImg = "";
@@ -215,10 +199,10 @@
       el.classList.toggle("selected", on); el.setAttribute("aria-pressed", on);
     });
     $("#cfgSummary").innerHTML =
-      `<li><span>${esc(L(p.name))}</span><b>${money(p.price)}</b></li>
-       <li class="small"><span>${esc(t("varies"))}</span></li>`;
-    $("#buyLabel").textContent = `${t("price")} · ${L(p.name)}`;
-    countTo(p.price);
+      `<li><span><b>${esc(L(p.name))}</b></span></li>
+       <li class="small"><span>${esc(L(p.tagline))}</span></li>`;
+    $("#buyLabel").textContent = t("yourChoice");
+    $("#cfgTotal").textContent = L(p.name);
 
     if (p.image !== lastImg) {
       const img = $("#cfgImg"), bg = $("#cfgImgBg");
@@ -243,7 +227,7 @@
     return [
       t("msgHello").replace("{a}", S.artist),
       "",
-      `• ${L(p.name)} – ${money(p.price)}`,
+      `• ${L(p.name)}`,
       "",
       `${t("msgIdea")}: ${desc || t("msgNoIdea")}`,
       name ? `${t("msgFrom")}: ${name}` : "",
@@ -297,7 +281,7 @@
     window.$crisp.push(["do", "chat:show"]);
     const name = $("#cfgName").value.trim();
     if (name) window.$crisp.push(["set", "user:nickname", [name]]);
-    window.$crisp.push(["set", "session:data", [[["auftrag", L(product().name)], ["preis", money(product().price)]]]]);
+    window.$crisp.push(["set", "session:data", [[["auftrag", L(product().name)]]]]);
     window.$crisp.push(["do", "chat:open"]);
     window.$crisp.push(["do", "message:send", ["text", buildMessage()]]);
     toast(t("sent"));

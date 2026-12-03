@@ -366,3 +366,6 @@ legend b { font-weight: 600; }
   .reveal { transform: none; transition: opacity 1s var(--ease); }
   .blobs i, .hero__scroll span { animation: none; }
 }
+
+/* Bestell-Leiste: Auswahlname am Handy kompakter */
+@media (max-width: 560px) { .buybar__price strong { font-size: var(--fs-1); line-height: 1.3; display: block; } }
