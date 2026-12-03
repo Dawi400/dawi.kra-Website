@@ -14,7 +14,7 @@ window.SITE = {
 
   /* Live-Chat (kostenlos): https://crisp.chat → Account → Settings → Website Settings
      → Setup instructions → „Website ID“. Leer lassen = nur Instagram-DM. */
-  crispWebsiteId: "",
+  crispWebsiteId: "5a3c7b6d-7d56-4847-a8df-0900c4178ac9",
 
   hero: {
     image: "images/hero-forest.webp",
