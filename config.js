@@ -17,7 +17,7 @@ window.SITE = {
   crispWebsiteId: "5a3c7b6d-7d56-4847-a8df-0900c4178ac9",
 
   hero: {
-    image: "images/hero-forest.webp",
+    image: "images/hero-cafe.webp",
     eyebrow: { de: "Digital Artist", en: "Digital Artist" },
     title: { de: "Deine Idee.<br>Meine Linien.", en: "Your idea.<br>My lines." },
     subtitle: {
@@ -28,8 +28,8 @@ window.SITE = {
 
   // Bilder werden im Original-Format gezeigt (nicht beschnitten)
   gallery: [
+    { src: "images/hero-forest.webp", title: { de: "Nachtwald", en: "Night forest" } },
     { src: "images/art-illysia.webp", title: { de: "Team Illysia", en: "Team Illysia" } },
-    { src: "images/art-cafe.webp", title: { de: "Im Café", en: "At the café" } },
     { src: "images/art-violet.webp", title: { de: "Violettes Licht", en: "Violet light" } },
     { src: "images/art-peach.webp", title: { de: "Sommer", en: "Summer" } },
     { src: "images/art-mountain.webp", title: { de: "Über den Wolken", en: "Above the clouds" } },

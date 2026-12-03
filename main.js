@@ -4,7 +4,10 @@
   const PHI = (1 + Math.sqrt(5)) / 2;
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Bei „Animationen reduzieren“ (z. B. Windows-Einstellung) bleiben sanfte Effekte erhalten,
+  // nur große Bewegungen (Parallax, Zoom) entfallen.
+  const lessMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reduced = false;
   const igUrl = `https://instagram.com/${S.instagram}`;
   const igDm = `https://ig.me/m/${S.instagram}`;
   const money = (n) => `${Math.round(n)} ${S.currency}`;
@@ -19,8 +22,8 @@
       heroCta: "Commission anfragen", heroPrices: "Preise ansehen",
       statement: "Jedes Bild beginnt mit einer Idee. Mit deiner Idee. Ich verwandle sie in eine Welt aus Licht, Farbe und Gefühl – Strich für Strich, bis sie sich anfühlt wie deine.",
       workTitle: "Ausgewählte Werke.", moreIg: "Mehr auf Instagram",
-      goldEyebrow: "Komposition", goldTitle: "Proportion<br>ist alles.",
-      goldText: "Der Goldene Schnitt – das Verhältnis, das das Auge seit Jahrhunderten als harmonisch empfindet. Auch diese Seite ist danach gebaut.",
+      goldEyebrow: "Nebenbei", goldTitle: "Diese Seite folgt dem Goldenen Schnitt.",
+      goldText: "Schriftgrößen, Abstände und Proportionen dieser Website basieren auf dem Verhältnis 1 : 1,618 – dem Maß, das das Auge seit Jahrhunderten als harmonisch empfindet.",
       pricesTitle: "Was darf’s sein?", choose: "Auswählen",
       processTitle: "In vier Schritten zu deinem Bild.",
       s1t: "Anfrage", s1p: "Stell dir unten deine Commission zusammen und schick sie per Chat oder Instagram.",
@@ -48,8 +51,8 @@
       heroCta: "Request a commission", heroPrices: "See prices",
       statement: "Every picture starts with an idea. With your idea. I turn it into a world of light, colour and feeling – stroke by stroke, until it feels like yours.",
       workTitle: "Selected works.", moreIg: "More on Instagram",
-      goldEyebrow: "Composition", goldTitle: "Proportion<br>is everything.",
-      goldText: "The golden ratio – the proportion the eye has found harmonious for centuries. This page is built on it, too.",
+      goldEyebrow: "By the way", goldTitle: "This page follows the golden ratio.",
+      goldText: "Font sizes, spacing and proportions of this website are based on the ratio 1 : 1.618 – the measure the eye has found harmonious for centuries.",
       pricesTitle: "What would you like?", choose: "Choose",
       processTitle: "Four steps to your artwork.",
       s1t: "Request", s1p: "Put together your commission below and send it via chat or Instagram.",
@@ -343,7 +346,7 @@
     const y = scrollY, vh = innerHeight;
     nav.classList.toggle("is-scrolled", y > 10);
 
-    if (!reduced) {
+    if (!lessMotion) {
       const p = clamp(y / hero.offsetHeight);
       if (p < 1) {
         heroMedia.style.transform = `translate3d(0, ${p * 18}%, 0) scale(${1.12 - 0.12 * p})`;
@@ -358,7 +361,7 @@
     words.forEach((w, i) => w.classList.toggle("on", reduced || i < n));
 
     const g = golden.getBoundingClientRect();
-    const gp = clamp(-g.top / (g.height - vh));
+    const gp = clamp((vh * 0.9 - g.top) / (vh * 0.75));
     const ease = 1 - Math.pow(1 - gp, 2);
     spiral.style.strokeDashoffset = reduced ? 0 : spiralLen * (1 - ease);
     rects.forEach((rc, i) => rc.classList.toggle("on", reduced || ease > i / rects.length));

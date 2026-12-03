@@ -7,8 +7,8 @@
   <meta name="description" content="Digital Art & Commissions von dawi.kra. Preise ansehen und direkt anfragen – ganz ohne E-Mail.">
   <meta name="theme-color" content="#000000">
   <meta property="og:title" content="dawi.kra – Digital Artist">
-  <meta property="og:image" content="images/hero-forest.webp">
-  <link rel="preload" as="image" href="images/hero-forest.webp">
+  <meta property="og:image" content="images/hero-cafe.webp">
+  <link rel="preload" as="image" href="images/hero-cafe.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
@@ -64,33 +64,6 @@
         <div class="gallery" id="gallery"></div>
         <div class="center reveal">
           <a class="link" id="igLink" target="_blank" rel="noopener"><span data-i18n="moreIg"></span> <span class="arrow" aria-hidden="true">›</span></a>
-        </div>
-      </div>
-    </section>
-
-    <!-- GOLDEN RATIO -->
-    <section class="golden" id="golden">
-      <div class="golden__sticky">
-        <div class="golden__grid container">
-          <div class="golden__text">
-            <p class="eyebrow" data-i18n="goldEyebrow"></p>
-            <h2 class="h2" data-i18n-html="goldTitle"></h2>
-            <p class="lead muted" data-i18n="goldText"></p>
-            <p class="phi"><span>1</span> : <span id="phiNum">1.000</span></p>
-          </div>
-          <div class="golden__art">
-            <svg viewBox="0 0 1618 1000" id="spiral" aria-hidden="true">
-              <defs>
-                <linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stop-color="#7aa2ff"/>
-                  <stop offset=".5" stop-color="#c86bfa"/>
-                  <stop offset="1" stop-color="#ff7ad9"/>
-                </linearGradient>
-              </defs>
-              <g id="spiralSquares"></g>
-              <path id="spiralPath" fill="none" stroke="url(#brandGrad)" stroke-width="6" stroke-linecap="round"/>
-            </svg>
-          </div>
         </div>
       </div>
     </section>
@@ -176,6 +149,30 @@
           <h2 class="h2" data-i18n="faqTitle"></h2>
         </header>
         <div class="faq" id="faqList"></div>
+      </div>
+    </section>
+    <!-- RANDNOTIZ: GOLDENER SCHNITT -->
+    <section class="phi-note" id="golden">
+      <div class="container">
+        <div class="phi-card reveal">
+          <svg viewBox="0 0 1618 1000" id="spiral" aria-hidden="true">
+            <defs>
+              <linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#ffd28a"/>
+                <stop offset=".5" stop-color="#f39a4c"/>
+                <stop offset="1" stop-color="#e2603f"/>
+              </linearGradient>
+            </defs>
+            <g id="spiralSquares"></g>
+            <path id="spiralPath" fill="none" stroke="url(#brandGrad)" stroke-width="8" stroke-linecap="round"/>
+          </svg>
+          <div>
+            <p class="eyebrow" data-i18n="goldEyebrow"></p>
+            <h3 class="h3" data-i18n="goldTitle"></h3>
+            <p class="muted" data-i18n="goldText"></p>
+            <p class="phi-num">1 : <span id="phiNum">1.000</span></p>
+          </div>
+        </div>
       </div>
     </section>
   </main>
