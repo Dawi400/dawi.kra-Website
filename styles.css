@@ -326,7 +326,7 @@ main, .buybar__inner { transition: opacity .22s var(--ease), filter .22s var(--e
 .price h3 { font-size: var(--fs-2); font-weight: 600; letter-spacing: -.02em; }
 .price__tag { color: #cbbfb2; font-size: var(--fs--1); margin: .3em auto 0; max-width: 24ch; min-height: 3.2em; line-height: 1.6; }
 .price__amount { font-size: var(--fs-3); font-weight: 600; letter-spacing: -.03em; margin: var(--s-3) 0 var(--s-4); font-variant-numeric: tabular-nums; }
-.price ul { list-style: none; border-top: 1px solid rgba(255,255,255,.12); padding-top: var(--s-4); display: grid; gap: var(--s-2); font-size: var(--fs--1); color: #ddd2c6; margin: 0 var(--s-3) var(--s-4); }
+.price ul { list-style: none; border-top: 1px solid rgba(255,255,255,.12); padding-top: var(--s-4); display: grid; gap: var(--s-2); font-size: var(--fs--1); color: #ddd2c6; margin: var(--s-4) var(--s-3); }
 .price .btn { margin-top: auto; align-self: center; }
 
 /* Bild ungeschnitten über einer unscharfen Kopie (goldenes Rechteck) */

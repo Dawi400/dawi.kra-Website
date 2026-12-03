@@ -17,9 +17,9 @@
   /* ---------------- Sprache ---------------- */
   const T = {
     de: {
-      navWork: "Arbeiten", navPrices: "Preise", navProcess: "Ablauf", navCta: "Anfragen",
+      navWork: "Arbeiten", navPrices: "Angebot", navProcess: "Ablauf", navCta: "Anfragen",
       open: "Commissions offen", closed: "Commissions geschlossen · Warteliste",
-      heroCta: "Commission anfragen", heroPrices: "Preise ansehen",
+      heroCta: "Commission anfragen", heroPrices: "Angebot ansehen",
       statement: "Jedes Bild beginnt mit einer Idee. Mit deiner Idee. Ich verwandle sie in eine Welt aus Licht, Farbe und Gefühl – Strich für Strich, bis sie sich anfühlt wie deine.",
       workTitle: "Ausgewählte Werke.", moreIg: "Mehr auf Instagram",
       goldEyebrow: "Nebenbei", goldTitle: "Diese Seite folgt dem Goldenen Schnitt.",
@@ -46,9 +46,9 @@
       msgHello: "Hey {a}! Ich möchte eine Commission anfragen 🎨", msgIdea: "Idee", msgFrom: "Von", msgNoIdea: "(noch keine Beschreibung)",
     },
     en: {
-      navWork: "Work", navPrices: "Prices", navProcess: "Process", navCta: "Request",
+      navWork: "Work", navPrices: "Services", navProcess: "Process", navCta: "Request",
       open: "Commissions open", closed: "Commissions closed · Waitlist",
-      heroCta: "Request a commission", heroPrices: "See prices",
+      heroCta: "Request a commission", heroPrices: "See services",
       statement: "Every picture starts with an idea. With your idea. I turn it into a world of light, colour and feeling – stroke by stroke, until it feels like yours.",
       workTitle: "Selected works.", moreIg: "More on Instagram",
       goldEyebrow: "By the way", goldTitle: "This page follows the golden ratio.",
@@ -146,7 +146,6 @@
         <div class="price__img"><img class="bg" src="${esc(p.image)}" alt=""><img class="fg" src="${esc(p.image)}" alt="${esc(L(p.name))}" loading="lazy"></div>
         <h3>${esc(L(p.name))}</h3>
         <p class="price__tag">${esc(L(p.tagline))}</p>
-        <p class="price__amount">${money(p.price)}</p>
         <ul>${L(p.features).map((f) => `<li>${esc(f)}</li>`).join("")}</ul>
         <a href="#anfrage" class="btn btn--small" data-pick="${esc(p.id)}">${esc(t("choose"))}</a>
       </article>`).join("");

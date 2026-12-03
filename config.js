@@ -86,8 +86,8 @@ window.SITE = {
   ],
 
   priceNote: {
-    de: "Je nach Aufwand können die Preise leicht variieren. Bezahlung über PayPal.",
-    en: "Prices may vary slightly depending on the level of effort. Payment via PayPal.",
+    de: "Den Preis nenne ich dir je nach Aufwand persönlich – schreib mir einfach. Bezahlung über PayPal.",
+    en: "I'll tell you the price personally, depending on the effort – just message me. Payment via PayPal.",
   },
 
   faq: [
@@ -96,8 +96,8 @@ window.SITE = {
       a: { de: "Über PayPal. Alle Details besprechen wir vorher im Chat.", en: "Via PayPal. We'll go over all details in the chat first." },
     },
     {
-      q: { de: "Ist der Preis fix?", en: "Is the price fixed?" },
-      a: { de: "Die Preise sind Richtwerte und können je nach Aufwand leicht variieren. Du erfährst den finalen Preis, bevor ich anfange.", en: "Prices are a guide and may vary slightly depending on the effort. You'll know the final price before I start." },
+      q: { de: "Was kostet eine Commission?", en: "How much does a commission cost?" },
+      a: { de: "Das hängt vom Aufwand ab. Schreib mir deine Idee – du erfährst den Preis, bevor ich anfange.", en: "It depends on the effort. Send me your idea – you'll know the price before I start." },
     },
     {
       q: { de: "Wie lange dauert es?", en: "How long does it take?" },
