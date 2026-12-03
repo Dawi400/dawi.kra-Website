@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>dawi.kra – Digital Artist</title>
+  <meta name="description" content="Digital Art & Commissions von dawi.kra. Preise ansehen und direkt anfragen – ganz ohne E-Mail.">
+  <meta name="theme-color" content="#000000">
+  <meta property="og:title" content="dawi.kra – Digital Artist">
+  <meta property="og:image" content="images/hero-forest.webp">
+  <link rel="preload" as="image" href="images/hero-forest.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="#top" class="nav__logo">dawi.kra</a>
+      <nav class="nav__links">
+        <a href="#arbeiten" data-i18n="navWork"></a>
+        <a href="#preise" data-i18n="navPrices"></a>
+        <a href="#ablauf" data-i18n="navProcess"></a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="nav__right">
+        <button class="lang" id="langBtn" type="button" aria-label="Sprache / Language"></button>
+        <a href="#anfrage" class="btn btn--small" data-i18n="navCta"></a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero" id="hero">
+      <div class="hero__media"><img id="heroImg" alt="" fetchpriority="high"></div>
+      <div class="hero__shade"></div>
+      <div class="hero__content">
+        <span class="status" id="status"><i></i><span></span></span>
+        <p class="eyebrow" id="heroEyebrow"></p>
+        <h1 class="display" id="heroTitle"></h1>
+        <p class="lead" id="heroSub"></p>
+        <div class="hero__cta">
+          <a href="#anfrage" class="btn" data-i18n="heroCta"></a>
+          <a href="#preise" class="link"><span data-i18n="heroPrices"></span> <span class="arrow" aria-hidden="true">›</span></a>
+        </div>
+      </div>
+      <div class="hero__scroll" aria-hidden="true"><span></span></div>
+    </section>
+
+    <!-- STATEMENT -->
+    <section class="statement" id="statement">
+      <p class="scrub" id="scrub"></p>
+    </section>
+
+    <!-- GALERIE -->
+    <section class="section" id="arbeiten">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow" data-i18n="navWork"></p>
+          <h2 class="h2" data-i18n="workTitle"></h2>
+        </header>
+        <div class="gallery" id="gallery"></div>
+        <div class="center reveal">
+          <a class="link" id="igLink" target="_blank" rel="noopener"><span data-i18n="moreIg"></span> <span class="arrow" aria-hidden="true">›</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- GOLDEN RATIO -->
+    <section class="golden" id="golden">
+      <div class="golden__sticky">
+        <div class="golden__grid container">
+          <div class="golden__text">
+            <p class="eyebrow" data-i18n="goldEyebrow"></p>
+            <h2 class="h2" data-i18n-html="goldTitle"></h2>
+            <p class="lead muted" data-i18n="goldText"></p>
+            <p class="phi"><span>1</span> : <span id="phiNum">1.000</span></p>
+          </div>
+          <div class="golden__art">
+            <svg viewBox="0 0 1618 1000" id="spiral" aria-hidden="true">
+              <defs>
+                <linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#7aa2ff"/>
+                  <stop offset=".5" stop-color="#c86bfa"/>
+                  <stop offset="1" stop-color="#ff7ad9"/>
+                </linearGradient>
+              </defs>
+              <g id="spiralSquares"></g>
+              <path id="spiralPath" fill="none" stroke="url(#brandGrad)" stroke-width="6" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PREISE -->
+    <section class="section section--blobs" id="preise">
+      <div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow" data-i18n="navPrices"></p>
+          <h2 class="h2" data-i18n="pricesTitle"></h2>
+        </header>
+        <div class="pricing" id="pricing"></div>
+        <p class="note reveal" id="priceNote"></p>
+      </div>
+    </section>
+
+    <!-- ABLAUF -->
+    <section class="section section--alt" id="ablauf">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow" data-i18n="navProcess"></p>
+          <h2 class="h2" data-i18n="processTitle"></h2>
+        </header>
+        <ol class="steps">
+          <li class="reveal"><span class="steps__n">01</span><h3 data-i18n="s1t"></h3><p data-i18n="s1p"></p></li>
+          <li class="reveal" style="--d:.08s"><span class="steps__n">02</span><h3 data-i18n="s2t"></h3><p data-i18n="s2p"></p></li>
+          <li class="reveal" style="--d:.16s"><span class="steps__n">03</span><h3 data-i18n="s3t"></h3><p data-i18n="s3p"></p></li>
+          <li class="reveal" style="--d:.24s"><span class="steps__n">04</span><h3 data-i18n="s4t"></h3><p data-i18n="s4p"></p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- KONFIGURATOR -->
+    <section class="section" id="anfrage">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow" data-i18n="cfgEyebrow"></p>
+          <h2 class="h2" data-i18n="cfgTitle"></h2>
+          <p class="lead muted" data-i18n="cfgLead"></p>
+        </header>
+
+        <div class="config">
+          <aside class="config__preview">
+            <div class="config__card">
+              <div class="config__img"><img class="bg" id="cfgImgBg" alt=""><img class="fg" id="cfgImg" alt=""></div>
+              <div class="config__summary">
+                <p class="eyebrow" data-i18n="cfgSummary"></p>
+                <ul id="cfgSummary"></ul>
+              </div>
+            </div>
+          </aside>
+
+          <form class="config__form" id="cfgForm" autocomplete="off" onsubmit="return false">
+            <fieldset class="reveal">
+              <legend><span>1</span> <b data-i18n="step1"></b></legend>
+              <div class="tiles" id="cfgProducts"></div>
+            </fieldset>
+            <fieldset class="reveal">
+              <legend><span>2</span> <b data-i18n="step2"></b></legend>
+              <label class="field">
+                <span data-i18n="descLabel"></span>
+                <textarea id="cfgDesc" rows="5" maxlength="1500"></textarea>
+              </label>
+            </fieldset>
+            <fieldset class="reveal">
+              <legend><span>3</span> <b data-i18n="step3"></b> <small data-i18n="optional"></small></legend>
+              <label class="field">
+                <span data-i18n="nameLabel"></span>
+                <input type="text" id="cfgName" maxlength="60" placeholder="@">
+              </label>
+            </fieldset>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section--alt" id="faq">
+      <div class="container container--narrow">
+        <header class="section__head reveal">
+          <p class="eyebrow">FAQ</p>
+          <h2 class="h2" data-i18n="faqTitle"></h2>
+        </header>
+        <div class="faq" id="faqList"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="buybar" id="buybar">
+    <div class="buybar__inner">
+      <div class="buybar__price">
+        <small id="buyLabel"></small>
+        <strong id="cfgTotal">–</strong>
+      </div>
+      <div class="buybar__actions">
+        <button class="btn" id="sendChat" type="button" data-i18n="sendChat"></button>
+        <button class="btn btn--ghost" id="sendIg" type="button"></button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a class="nav__logo" href="#top">dawi.kra</a>
+      <a id="footerIg" target="_blank" rel="noopener"></a>
+      <p class="muted">© <span id="year"></span> dawi.kra · <span data-i18n="rights"></span></p>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox__close" aria-label="Close">×</button>
+    <img alt="">
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="config.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
